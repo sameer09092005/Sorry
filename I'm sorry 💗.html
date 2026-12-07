@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I'm sorry 💗</title>
+<style>
+:root {
+  --night: #2b0f22;
+  --night-2: #7a2c55;
+  --light: #ffe3ec;
+  --paper: #fff3f6;
+  --ink: #3d1426;
+  --rose: #e0457b;
+  --blush: #ffb3c6;
+  --glow: rgba(255, 120, 160, 0.35);
+  --display: "Segoe Script", "Snell Roundhand", "Brush Script MT", cursive;
+  --body: Georgia, "Iowan Old Style", Palatino, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --night: #15070f;
+    --night-2: #4a1737;
+    --paper: #3a1a30;
+    --ink: #ffe3ec;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --night: #15070f;
+  --night-2: #4a1737;
+  --paper: #3a1a30;
+  --ink: #ffe3ec;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--body);
+  color: var(--light);
+  background: radial-gradient(circle at 50% -10%, var(--night-2), transparent 60%), var(--night);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+.glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 150, 185, 0.4), transparent 70%);
+  opacity: 0;
+  transition: opacity 2.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.forgiven .glow { opacity: 1; }
+
+/* Hero */
+.hero { text-align: center; padding: 44px 0 22px; }
+.heart {
+  font-size: 64px;
+  display: inline-block;
+  animation: beat 1.6s ease-in-out infinite;
+}
+.forgiven .heart { animation-duration: 0.8s; }
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.12); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.08); }
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 14vw, 5.5rem);
+  line-height: 1;
+  margin: 8px 0 6px;
+  color: var(--blush);
+  text-shadow: 0 0 30px var(--glow);
+}
+.lede { margin: 0; opacity: 0.85; }
+
+/* Envelope */
+.envelope-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 20px;
+}
+.envelope {
+  position: relative;
+  width: min(86vw, 360px);
+  height: 200px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(to top right, transparent 48%, rgba(61, 20, 38, 0.12) 50%, transparent 52%),
+    linear-gradient(to top left, transparent 48%, rgba(61, 20, 38, 0.12) 50%, transparent 52%),
+    var(--paper);
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.7);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.envelope:hover::before { transform: translateY(-4px); }
+.envelope:focus-visible { outline: 3px solid var(--blush); outline-offset: 6px; border-radius: 6px; }
+.flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 55%;
+  background: linear-gradient(180deg, #ffd0dc, #ffb3c6);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.9s ease;
+  z-index: 2;
+}
+.envelope.open .flap { transform: rotateX(180deg); }
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  background: radial-gradient(circle at 35% 35%, #ff7fa1, var(--rose));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.envelope.open .seal { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+.envelope.open::before { opacity: 0; }
+.hint { font-size: 0.95rem; opacity: 0.7; margin: 0; }
+
+/* Revealed content */
+.after { display: none; }
+.after.show { display: block; animation: rise 0.9s ease both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Paper cards */
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(24px, 6vw, 44px);
+  border-radius: 4px;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.6), inset 0 6px 0 var(--rose);
+  margin: 0 0 28px;
+}
+.letter {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  white-space: pre-line;
+  min-height: 12em;
+  margin: 0;
+  cursor: pointer;
+}
+.caret::after {
+  content: "|";
+  color: var(--rose);
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.sign {
+  margin: 18px 0 0;
+  text-align: right;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  color: var(--rose);
+}
+
+/* Sorry meter */
+.meter { text-align: center; }
+.meter h2,
+.promises h2,
+.ask h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+.hearts {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1.8rem;
+  color: var(--rose);
+  margin-bottom: 14px;
+}
+.hearts span { transition: opacity 0.3s ease, transform 0.3s ease; }
+.hearts span.off { opacity: 0.22; transform: scale(0.8); }
+.meter input[type="range"] {
+  width: 100%;
+  accent-color: var(--rose);
+  margin: 0;
+}
+.meter-text {
+  min-height: 2.2em;
+  margin: 14px 0 0;
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+/* Promises as flip cards */
+.promises { margin: 0 0 36px; padding: 0 4px; text-align: center; }
+.promises h2 { color: var(--blush); }
+.cards { display: grid; gap: 14px; }
+.card {
+  position: relative;
+  height: 110px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  perspective: 900px;
+}
+.card:focus-visible { outline: 3px solid var(--blush); outline-offset: 4px; border-radius: 6px; }
+.inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card.flipped .inner { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 22px;
+  border-radius: 6px;
+  line-height: 1.35;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.front {
+  font-size: 2rem;
+  color: var(--blush);
+  border: 1px dashed rgba(255, 179, 198, 0.45);
+  background: rgba(255, 179, 198, 0.08);
+}
+.back {
+  transform: rotateY(180deg);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  box-shadow: inset 0 4px 0 var(--rose);
+}
+
+/* Forgiveness */
+.ask { text-align: center; }
+.choices {
+  position: relative;
+  height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:focus-visible { outline: 3px solid var(--blush); outline-offset: 3px; }
+.yes {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose), #ff7fa1);
+  box-shadow: 0 12px 26px -8px rgba(224, 69, 123, 0.7);
+  transition: transform 0.25s ease;
+}
+.no {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(calc(-50% + var(--x, 130px)), calc(-50% + var(--y, 0px)));
+  transition: transform 0.25s ease;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--rose);
+}
+.no.gone { display: none; }
+.result {
+  min-height: 1.6em;
+  margin: 14px 0 0;
+  font-size: 1.05rem;
+}
+
+/* Hearts that burst when she forgives */
+.burst {
+  position: fixed;
+  font-size: 1.8rem;
+  pointer-events: none;
+  z-index: 5;
+  animation: rise-up linear forwards;
+}
+@keyframes rise-up {
+  to {
+    transform: translate(var(--dx), -70vh) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart,
+  .caret::after { animation: none; }
+  .after.show,
+  .envelope::before,
+  .flap,
+  .seal,
+  .inner,
+  .glow { transition: none; animation: none; }
+  .burst { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<main>
+  <header class="hero">
+    <div class="heart" aria-hidden="true">💗</div>
+    <h1>I'm sorry</h1>
+    <p class="lede">I was wrong, and you deserved so much better from me.</p>
+  </header>
+
+  <div class="envelope-wrap" id="envWrap">
+    <button class="envelope" id="envelope" type="button" aria-label="Open the letter">
+      <span class="flap" aria-hidden="true"></span>
+      <span class="seal" aria-hidden="true">💗</span>
+    </button>
+    <p class="hint">tap the envelope</p>
+  </div>
+
+  <div class="after" id="after">
+    <article class="paper">
+      <p id="letter" class="letter caret" title="Tap to read it all at once"></p>
+      <p class="sign">— with all my love</p>
+    </article>
+
+    <section class="paper meter">
+      <h2>How sorry am I?</h2>
+      <div class="hearts" id="hearts" aria-hidden="true"></div>
+      <input id="sorry" type="range" min="0" max="100" value="0" aria-label="How sorry I am, from a little to completely">
+      <p id="sorryText" class="meter-text" aria-live="polite"></p>
+    </section>
+
+    <section class="promises">
+      <h2>What I promise</h2>
+      <div class="cards">
+        <button class="card" type="button" aria-label="Flip to read promise one">
+          <span class="inner">
+            <span class="face front">♡</span>
+            <span class="face back">I'll listen before I react.</span>
+          </span>
+        </button>
+        <button class="card" type="button" aria-label="Flip to read promise two">
+          <span class="inner">
+            <span class="face front">♡</span>
+            <span class="face back">I'll take a breath before I say something I can't take back.</span>
+          </span>
+        </button>
+        <button class="card" type="button" aria-label="Flip to read promise three">
+          <span class="inner">
+            <span class="face front">♡</span>
+            <span class="face back">I'll make it right, not just say sorry.</span>
+          </span>
+        </button>
+      </div>
+      <p class="hint" style="margin-top: 12px;">tap each heart</p>
+    </section>
+
+    <section class="paper ask">
+      <h2>So… can you forgive me?</h2>
+      <div class="choices" id="choices">
+        <button id="yes" class="btn yes" type="button">Yes 💖</button>
+        <button id="no" class="btn no" type="button">No 😢</button>
+      </div>
+      <p id="result" class="result" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* ---------- Typewriter letter ---------- */
+const LETTER = `Hey, I keep thinking about how I treated you, and I can't shake it.
+
+I got angry, and instead of talking to you calmly, I took it out on you. You didn't deserve that. Nothing was worth making you feel small, hurt, or unheard.
+
+I'm sorry. Not the quick kind with a "but" at the end. I mean I'm owning every word that hurt you.
+
+I want to do better. I want to slow down, listen to you, and figure things out together instead of letting my temper decide.
+
+You mean so much to me, and thank you for being patient with me even when I made it hard.
+
+I love you.`;
+
+const letterEl = document.getElementById('letter');
+let typed = 0;
+let typeTimer = null;
+
+function typeNext() {
+  typed = Math.min(LETTER.length, typed + 2);
+  letterEl.textContent = LETTER.slice(0, typed);
+  if (typed < LETTER.length) {
+    typeTimer = setTimeout(typeNext, 28);
+  } else {
+    letterEl.classList.remove('caret');
+  }
+}
+
+function finishLetter() {
+  clearTimeout(typeTimer);
+  typed = LETTER.length;
+  letterEl.textContent = LETTER;
+  letterEl.classList.remove('caret');
+}
+
+letterEl.addEventListener('click', finishLetter);
+
+/* ---------- Envelope opens, the rest of the page unfolds ---------- */
+const envelope = document.getElementById('envelope');
+const envWrap = document.getElementById('envWrap');
+const after = document.getElementById('after');
+
+envelope.addEventListener('click', () => {
+  envelope.classList.add('open');
+  setTimeout(() => {
+    envWrap.hidden = true;
+    after.classList.add('show');
+    typeTimer = setTimeout(typeNext, 500);
+  }, 1000);
+}, { once: true });
+
+/* ---------- How sorry am I? ---------- */
+const MESSAGES = [
+  [0, "Just a little... okay, a little more than that."],
+  [20, "More than I've said out loud."],
+  [40, "Enough that I've been thinking about it all day."],
+  [60, "Enough that I keep replaying it in my head."],
+  [80, "So sorry it's been keeping me up at night."],
+  [100, "All of it. Every bit. I'm truly sorry. 💗"]
+];
+
+const slider = document.getElementById('sorry');
+const heartsEl = document.getElementById('hearts');
+const meterText = document.getElementById('sorryText');
+let maxed = false;
+
+for (let i = 0; i < 10; i++) {
+  const h = document.createElement('span');
+  h.textContent = '♥';
+  heartsEl.appendChild(h);
+}
+
+function updateMeter() {
+  const v = Number(slider.value);
+  const filled = Math.round(v / 10);
+  [...heartsEl.children].forEach((h, i) => h.classList.toggle('off', i >= filled));
+
+  let msg = MESSAGES[0][1];
+  for (const [min, text] of MESSAGES) {
+    if (v >= min) msg = text;
+  }
+  meterText.textContent = msg;
+
+  if (v === 100 && !maxed) {
+    maxed = true;
+    burst(14);
+  }
+}
+
+slider.addEventListener('input', updateMeter);
+updateMeter();
+
+/* ---------- Flip the promise cards ---------- */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+
+/* ---------- Forgiveness ---------- */
+const yes = document.getElementById('yes');
+const no = document.getElementById('no');
+const box = document.getElementById('choices');
+const result = document.getElementById('result');
+let yesScale = 1;
+let dodges = 0;
+
+function dodge() {
+  if (no.classList.contains('gone')) return;
+  dodges++;
+
+  // Keep the No button clear of the Yes button and inside the box
+  const half = no.offsetWidth / 2;
+  const minX = yes.offsetWidth / 2 + half + 16;
+  const maxX = Math.max(minX + 1, box.clientWidth / 2 - half - 6);
+  const x = (Math.random() < 0.5 ? -1 : 1) * (minX + Math.random() * (maxX - minX));
+  const maxY = Math.max(0, box.clientHeight / 2 - no.offsetHeight / 2 - 4);
+  const y = (Math.random() * 2 - 1) * maxY;
+
+  no.style.setProperty('--x', x + 'px');
+  no.style.setProperty('--y', y + 'px');
+
+  // Yes grows every time No tries to escape
+  yesScale = Math.min(1.6, yesScale + 0.12);
+  yes.style.transform = `scale(${yesScale})`;
+
+  if (dodges === 3) {
+    result.textContent = 'The No button is shy 😅 just tap Yes';
+  }
+}
+
+no.addEventListener('pointerenter', dodge);
+no.addEventListener('click', dodge);
+
+const EMOJIS = ['💖', '💗', '💕', '💘', '✨', '🌷', '🥰'];
+
+function burst(count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    s.className = 'burst';
+    s.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    s.style.left = (8 + Math.random() * 84) + 'vw';
+    s.style.top = (50 + Math.random() * 20) + 'vh';
+    s.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+    s.style.setProperty('--rot', (Math.random() * 120 - 60) + 'deg');
+    s.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+    s.style.animationDelay = (Math.random() * 0.4) + 's';
+    s.addEventListener('animationend', () => s.remove());
+    document.body.appendChild(s);
+  }
+}
+
+yes.addEventListener('click', () => {
+  no.classList.add('gone');
+  yes.disabled = true;
+  yes.textContent = 'Forgiven ✨';
+  yes.style.transform = 'scale(1.1)';
+  result.textContent = 'Thank you. I love you more than any words can say 💕';
+  document.body.classList.add('forgiven');
+  burst(40);
+});
+</script>
+</body>
+</html>
